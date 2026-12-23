@@ -43,6 +43,8 @@ jobs:
         with:
           name: ${{ matrix.family }}
           path: release_files/*.zip
+          # 既定は 90 日。配布する zip は Release に添付される
+          retention-days: 7
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
